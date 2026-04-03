@@ -16,10 +16,16 @@ type AuthConfig = {
   url: string;
 }
 
+type ArcjetConfig = {
+  apiKey: string;
+  env: string;
+}
+
 type Config = {
   db: DbConfig;
   app: AppConfig;
   auth: AuthConfig;
+  arcjet: ArcjetConfig;
 }
 
 const dbConfig: DbConfig = {
@@ -37,10 +43,16 @@ const authConfig: AuthConfig = {
   url: process.env.BETTER_AUTH_URL!,
 }
 
+const arcjetConfig: ArcjetConfig = {
+  apiKey: process.env.ARCJET_API_KEY!,
+  env: process.env.ARCJET_ENV!,
+}
+
 const config: Config = {
   db: dbConfig,
   app: appConfig,
   auth: authConfig,
+  arcjet: arcjetConfig,
 };
 
 export default config;
