@@ -1,7 +1,9 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import SignInTab from "@/components/custom_ui/sign-in-tab";
 import SignUpTab from "@/components/custom_ui/sign-up-tab";
+import SocialAuthButtons from "@/components/custom_ui/socialAuthButtons";
 
 export default function LoginPage() {
   return (
@@ -17,9 +19,13 @@ export default function LoginPage() {
               Sign In
             </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="mb-2">
             <SignInTab />
           </CardContent>
+          <Separator />
+          <CardFooter className="grid grid-cols-2 gap-3">
+            <SocialAuthButtons />
+          </CardFooter>
         </TabsContent>
         <TabsContent value="signup">
           <CardHeader>

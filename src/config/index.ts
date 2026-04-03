@@ -21,11 +21,23 @@ type ArcjetConfig = {
   env: string;
 }
 
+type SocialConfig = {
+  github: {
+    clientId: string;
+    clientSecret: string;
+  };
+  discord: {
+    clientId: string;
+    clientSecret: string;
+  };
+}
+
 type Config = {
   db: DbConfig;
   app: AppConfig;
   auth: AuthConfig;
   arcjet: ArcjetConfig;
+  social: SocialConfig;
 }
 
 const dbConfig: DbConfig = {
@@ -48,11 +60,23 @@ const arcjetConfig: ArcjetConfig = {
   env: process.env.ARCJET_ENV!,
 }
 
+const socialConfig: SocialConfig = {
+  github: {
+    clientId: process.env.GITHUB_CLIENT_ID!,
+    clientSecret: process.env.GITHUB_CLIENT_SECRET!,
+  },
+  discord: {
+    clientId: process.env.DISCORD_CLIENT_ID!,
+    clientSecret: process.env.DISCORD_CLIENT_SECRET!,
+  },
+};
+
 const config: Config = {
   db: dbConfig,
   app: appConfig,
   auth: authConfig,
   arcjet: arcjetConfig,
+  social: socialConfig,
 };
 
 export default config;
