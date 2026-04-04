@@ -1,4 +1,4 @@
-import { DiscordIcon, GitHubIcon } from "@/components/custom_ui/oAuthIcons";
+import { DiscordIcon, GitHubIcon } from "@/components/custom_ui/o-auth-icons";
 import { ComponentProps, ElementType } from "react";
 
 export const oAuthProviders = ["github", "discord"] as const;
