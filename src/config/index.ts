@@ -32,12 +32,18 @@ type SocialConfig = {
   };
 }
 
+type ResendConfig = {
+  apiKey: string;
+  from: string;
+}
+
 type Config = {
   db: DbConfig;
   app: AppConfig;
   auth: AuthConfig;
   arcjet: ArcjetConfig;
   social: SocialConfig;
+  resend: ResendConfig;
 }
 
 const dbConfig: DbConfig = {
@@ -71,12 +77,18 @@ const socialConfig: SocialConfig = {
   },
 };
 
+const resendConfig: ResendConfig = {
+  apiKey: process.env.RESEND_API_KEY!,
+  from: process.env.RESEND_FROM!,
+};
+
 const config: Config = {
   db: dbConfig,
   app: appConfig,
   auth: authConfig,
   arcjet: arcjetConfig,
   social: socialConfig,
+  resend: resendConfig,
 };
 
 export default config;

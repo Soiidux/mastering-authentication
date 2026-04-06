@@ -15,9 +15,9 @@ export function BetterAuthActionButton({
       action={async () => {
         const res = await action();
         if (res.error) {
-          return { error: true, message: res.error.message || "Action failed" };
+          return { error: { message: res.error.message || "Action failed" } };
         } else {
-          return { error: false, message: successMessage || "Action succeeded" };
+          return { error: null };
         }
       }}
     />

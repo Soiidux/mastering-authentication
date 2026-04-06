@@ -19,8 +19,8 @@ const signUpSchema = z.object({
 
 type SignUpFormData = z.infer<typeof signUpSchema>;
 
-
-export default function SignUpTab() {
+type OpenEmailVerificationTab = (user: { email: string; name: string } | null) => void;
+export default function SignUpTab({openEmailVerificationTab} : {openEmailVerificationTab: OpenEmailVerificationTab}) {
   const router = useRouter();
   const form = useForm<SignUpFormData>({
     resolver: zodResolver(signUpSchema),
@@ -32,15 +32,16 @@ export default function SignUpTab() {
     },
   })
   const handleSignUp: SubmitHandler<SignUpFormData> = async (data: SignUpFormData) => {
-    await authClient.signUp.email({ ...data, callbackURL: "/" }, {
+    const res = await authClient.signUp.email({ ...data, callbackURL: "/" }, {
       onError: (error) => {
         toast.error(error.error.message || "Failed to sign up")
       },
-      onSuccess: () => {
-        router.push("/");
-      },
     });
     form.reset();
+    if (res.error == null && !res.data.user.emailVerified) {
+      const user = { email: res.data.user.email, name: res.data.user.name }
+      openEmailVerificationTab(user);
+    }
   };
   return (
     <form onSubmit={form.handleSubmit(handleSignUp)}>
